@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights | CoachCare</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #FCFDFD;
+      color: #1E2430;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #E7ECF2;
+      background: #FCFDFD;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo-link img {
+      height: 46px;
+      width: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a,
+    .nav-dropdown > a {
+      text-decoration: none;
+      color: #42526B;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .main-nav a:hover,
+    .nav-dropdown > a:hover {
+      color: #1F3559;
+    }
+
+    .main-nav a.active,
+    .nav-dropdown > a.active {
+      color: #1F3559;
+      font-weight: 700;
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 220px;
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(31, 53, 89, 0.12);
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #42526B;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .dropdown-menu a:hover {
+      background: #F4F7FB;
+      color: #1F3559;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 20px 60px;
+      background: #FCFDFD;
+    }
+
+    .bg-shape {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .shape-hero {
+      top: -40px;
+      right: -60px;
+      width: 420px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #5A7396;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 {
+      font-size: 66px;
+      line-height: 1.03;
+      letter-spacing: -1.8px;
+      color: #1F3559;
+      margin: 0 0 28px;
+      max-width: 980px;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      font-size: 24px;
+      line-height: 1.55;
+      color: #334155;
+      max-width: 900px;
+      margin: 0;
+    }
+
+    .hero-copy p {
+      margin: 0 0 16px;
+    }
+
+    .hero-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section {
+      padding: 34px 20px 100px;
+      background: #FCFDFD;
+      border-top: 1px solid #EEF2F6;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #5A7396;
+      margin: 0 0 14px;
+    }
+
+    .section-title {
+      font-size: 46px;
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      color: #1F3559;
+      margin: 0 0 30px;
+      max-width: 760px;
+    }
+
+    .library-controls {
+      display: grid;
+      grid-template-columns: 1.5fr auto auto auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .control-pill {
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 999px;
+      font-size: 15px;
+      color: #42526B;
+    }
+
+    .control-pill.muted {
+      color: #667085;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .featured-card {
+      background: #F4F7FB;
+      border: 1px solid #DDE6EF;
+      border-radius: 24px;
+      padding: 34px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+    }
+
+    .featured-side {
+      display: grid;
+      gap: 24px;
+    }
+
+    .mini-feature {
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 24px;
+      padding: 28px;
+      min-height: 158px;
+      text-decoration: none;
+    }
+
+    .mini-feature.alt {
+      background: #EEF6F4;
+      border: 1px solid #DCEDEA;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #5A7396;
+      margin-bottom: 12px;
+    }
+
+    .featured-card h2 {
+      font-size: 40px;
+      line-height: 1.14;
+      letter-spacing: -1px;
+      color: #1F3559;
+      margin: 0 0 14px;
+      max-width: 700px;
+    }
+
+    .featured-card p,
+    .mini-feature p {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #42526B;
+      margin: 0 0 18px;
+    }
+
+    .mini-feature h3 {
+      font-size: 24px;
+      line-height: 1.3;
+      color: #1F3559;
+      margin: 0 0 10px;
+    }
+
+    .card-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1F3559;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .hub-card {
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 24px;
+      padding: 30px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(31, 53, 89, 0.12);
+    }
+
+    .hub-card.alt {
+      background: #F4F7FB;
+    }
+
+    .hub-card.soft {
+      background: #EEF6F4;
+      border-color: #DCEDEA;
+    }
+
+    .hub-card h3 {
+      font-size: 30px;
+      line-height: 1.2;
+      color: #1F3559;
+      margin: 0 0 12px;
+    }
+
+    .hub-card p {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #42526B;
+      margin: 0 0 18px;
+      max-width: 500px;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .library-card {
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 24px;
+      padding: 28px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .library-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(31, 53, 89, 0.12);
+    }
+
+    .library-card h3 {
+      font-size: 26px;
+      line-height: 1.25;
+      color: #1F3559;
+      margin: 0 0 12px;
+    }
+
+    .library-card p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #42526B;
+      margin: 0;
+    }
+
+    .load-more {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .load-more a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 22px;
+      border: 1px solid #CAD5E2;
+      color: #1F3559;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #FCFDFD;
+    }
+
+    @media (max-width: 1100px) {
+      .library-controls,
+      .featured-grid,
+      .hub-grid,
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .site-header {
+        padding: 16px 20px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .main-nav {
+        gap: 16px;
+      }
+
+      .dropdown-menu {
+        position: static;
+        display: block;
+        box-shadow: none;
+        border-radius: 12px;
+        margin-top: 8px;
+        min-width: 0;
+      }
+
+      .hero {
+        padding: 68px 20px 44px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-copy {
+        font-size: 20px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .shape-hero {
+        width: 320px;
+        top: -40px;
+        right: -70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="CoachCare">
+      </a>
+
+      <nav class="main-nav">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="who-we-help.html">Who We Help</a>
+        <a href="why-coachcare.html">Why CoachCare</a>
+        <a href="patients.html">Patients</a>
+
+        <div class="nav-dropdown">
+          <a href="our-story.html">Company</a>
+          <div class="dropdown-menu">
+            <a href="our-story.html">Our Story</a>
+            <a href="careers.html">Careers</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="insights.html" class="active">Insights</a>
+          <div class="dropdown-menu">
+            <a href="insights.html">All Insights</a>
+            <a href="compliance-hub.html">Compliance Hub</a>
+            <a href="newsroom.html">Newsroom</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="shape-1.png" alt="" class="bg-shape shape-hero">
+
+    <div class="hero-inner">
+      <p class="eyebrow">Insights</p>
+
+      <h1>Insights on how care is actually delivered.</h1>
+
+      <div class="hero-copy">
+        <p>
+          Perspectives, data, and real-world examples from organizations delivering care beyond the visit.
+        </p>
+        <p>
+          Explore clinical outcomes, operational models, and industry developments shaping the future of connected care.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="library-controls">
+        <div class="control-pill muted">Search insights, case studies, white papers, and industry updates</div>
+        <div class="control-pill">Content Type</div>
+        <div class="control-pill">Topic</div>
+        <div class="control-pill">Specialty</div>
+      </div>
+
+      <p class="section-label">Featured</p>
+
+      <div class="featured-grid">
+        <a href="newsroom.html" class="featured-card">
+          <div class="card-label">Newsroom</div>
+          <h2>Latest news, milestones, and external recognition from CoachCare.</h2>
+          <p>
+            Explore company announcements, awards, and recent visibility as connected care continues to scale.
+          </p>
+          <div class="card-link">Visit Newsroom →</div>
+        </a>
+
+        <div class="featured-side">
+          <a href="compliance-hub.html" class="mini-feature alt">
+            <div class="card-label">Compliance Hub</div>
+            <h3>Compliance is not optional. It is foundational.</h3>
+            <p>
+              Guidance, best practices, and risk-aware thinking for connected care programs.
+            </p>
+            <div class="card-link">Explore Compliance Hub →</div>
+          </a>
+
+          <a href="#" class="mini-feature">
+            <div class="card-label">Featured Resource</div>
+            <h3>Thought leadership built for modern care delivery.</h3>
+            <p>
+              Use this space for a flagship white paper, case study, or marquee insight.
+            </p>
+            <div class="card-link">Read more →</div>
+          </a>
+        </div>
+      </div>
+
+      <p class="section-label">Explore by Section</p>
+
+      <div class="hub-grid">
+        <a href="compliance-hub.html" class="hub-card alt">
+          <div class="card-label">Compliance Hub</div>
+          <h3>Built for compliant, sustainable care delivery.</h3>
+          <p>
+            Regulatory context, audit readiness, and the structural requirements behind scalable connected care.
+          </p>
+          <div class="card-link">Go to Compliance Hub →</div>
+        </a>
+
+        <a href="newsroom.html" class="hub-card soft">
+          <div class="card-label">Newsroom</div>
+          <h3>Company updates, press, and recognition.</h3>
+          <p>
+            Stay current on milestones, announcements, partnerships, and external visibility.
+          </p>
+          <div class="card-link">Go to Newsroom →</div>
+        </a>
+      </div>
+
+      <p class="section-label">Insights Library</p>
+      <h2 class="section-title">Searchable, filterable, and built to grow.</h2>
+
+      <div class="library-grid">
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">Article</div>
+            <h3>Placeholder article headline</h3>
+            <p>
+              Use this card style for blog posts, educational pieces, or category perspectives.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">Case Study</div>
+            <h3>Placeholder case study headline</h3>
+            <p>
+              Highlight measurable results, implementation models, or specialty-specific outcomes.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">White Paper</div>
+            <h3>Placeholder white paper headline</h3>
+            <p>
+              Use this for a deeper strategic asset on operations, reimbursement, or connected care.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">Industry Update</div>
+            <h3>Placeholder industry update headline</h3>
+            <p>
+              Timely perspective on policy, regulation, or market developments shaping the category.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">Coaches Behind the Care</div>
+            <h3>Placeholder story headline</h3>
+            <p>
+              Human-centered stories that showcase the people delivering care and building trust.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+
+        <a href="#" class="library-card">
+          <div>
+            <div class="card-label">Featured Resource</div>
+            <h3>Placeholder featured resource headline</h3>
+            <p>
+              Another flexible slot for a campaign asset, PDF, guide, or marquee content piece.
+            </p>
+          </div>
+          <div class="card-link">Read more →</div>
+        </a>
+      </div>
+
+      <div class="load-more">
+        <a href="#">Load more</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

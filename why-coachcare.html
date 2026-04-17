@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why CoachCare</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #FCFDFD;
+      color: #1E2430;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #E7ECF2;
+      background: #FCFDFD;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo-link img {
+      height: 46px;
+      width: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #42526B;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .main-nav a:hover {
+      color: #1F3559;
+    }
+
+    .main-nav a.active {
+      color: #1F3559;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 20px 60px;
+      background: #FCFDFD;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #5A7396;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 {
+      font-size: 66px;
+      line-height: 1.03;
+      letter-spacing: -1.8px;
+      color: #1F3559;
+      margin: 0 0 28px;
+      max-width: 980px;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      font-size: 24px;
+      line-height: 1.55;
+      color: #334155;
+      max-width: 900px;
+      margin: 0;
+    }
+
+    .hero-copy p {
+      margin: 0 0 16px;
+    }
+
+    .hero-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section {
+      padding: 78px 20px 100px;
+    }
+
+    .section-alt {
+      background: #F4F7FB;
+      border-top: 1px solid #E7ECF2;
+    }
+
+    .section-soft {
+      background: #EEF6F4;
+      border-top: 1px solid #DCEDEA;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 46px;
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      color: #1F3559;
+      margin: 0 0 26px;
+      max-width: 760px;
+    }
+
+    .section-copy {
+      font-size: 20px;
+      line-height: 1.68;
+      color: #334155;
+      max-width: 860px;
+      margin-bottom: 34px;
+    }
+
+    .section-copy p {
+      margin: 0 0 16px;
+    }
+
+    .section-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .point-card {
+      background: #FFFFFF;
+      border: 1px solid #DDE6EF;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .point-title {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1F3559;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .point-copy {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #667085;
+    }
+
+    .closing-callout {
+      padding: 24px 28px;
+      background: #EEF6F4;
+      border: 1px solid #DCEDEA;
+      border-radius: 20px;
+      max-width: 860px;
+    }
+
+    .closing-callout p {
+      font-size: 24px;
+      line-height: 1.5;
+      color: #1F3559;
+      margin: 0;
+    }
+
+    .final-close {
+      padding: 78px 20px 80px;
+      background: #FCFDFD;
+      border-top: 1px solid #EEF2F6;
+    }
+
+    .final-close-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .final-close p {
+      font-size: 28px;
+      line-height: 1.5;
+      color: #1F3559;
+      margin: 0;
+    }
+
+    .cta-section {
+      padding: 88px 20px 100px;
+      background: #EEF6F4;
+      border-top: 1px solid #DCEDEA;
+    }
+
+    .cta-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: 48px;
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      color: #1F3559;
+      margin: 0 0 18px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 24px;
+      background: #1F3559;
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .feature-points {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .site-header {
+        padding: 16px 20px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .main-nav {
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 68px 20px 44px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-copy,
+      .section-copy {
+        font-size: 18px;
+      }
+
+      .feature-points {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 68px 20px 80px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .cta-title {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="CoachCare">
+      </a>
+
+      <nav class="main-nav">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="who-we-help.html">Who We Help</a>
+        <a href="why-coachcare.html" class="active">Why CoachCare</a>
+        <a href="our-story.html">Company</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Why CoachCare</p>
+
+      <h1>This is what it looks like when care is actually delivered.</h1>
+
+      <div class="hero-copy">
+        <p>
+          There is no shortage of tools, platforms, or programs in healthcare. What is missing is ownership.
+        </p>
+        <p>
+          CoachCare is built to take responsibility for what happens after the plan is created, ensuring care is delivered consistently, patients stay engaged, and outcomes improve over time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Helping define what connected care should be.</h2>
+
+      <div class="section-copy">
+        <p>
+          Most organizations implementing remote care programs are still trying to make the model work.
+        </p>
+        <p>
+          CoachCare was built to operationalize it.
+        </p>
+        <p>
+          With over a decade of development and significant investment in clinical, operational, and technical infrastructure, we have moved beyond implementing programs to defining how connected care should be delivered at scale.
+        </p>
+        <p>
+          This is not an experiment. It is a proven model.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Infrastructure designed for real-world care delivery.</h2>
+
+      <div class="section-copy">
+        <p>
+          Care does not scale through intention. It scales through systems.
+        </p>
+        <p>
+          CoachCare is purpose-built to support connected care delivery, integrating directly into your EHR and workflows so that care becomes part of your operations, not an added layer.
+        </p>
+        <p>
+          The result is consistent execution, accurate documentation, and a care model that works in the real world.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">Seamless integration</div>
+          <div class="point-copy">Into EHR and clinical workflows</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Structured reporting</div>
+          <div class="point-copy">And real-time visibility into patient status</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Proven infrastructure</div>
+          <div class="point-copy">Supporting large-scale implementations</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Built specifically</div>
+          <div class="point-copy">For remote and longitudinal care delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">A care team that patients actually trust.</h2>
+
+      <div class="section-copy">
+        <p>
+          Technology does not deliver care.
+        </p>
+        <p>
+          People do.
+        </p>
+        <p>
+          CoachCare care managers build ongoing relationships with patients, providing consistent support that extends the experience of your practice into the home.
+        </p>
+        <p>
+          This is not episodic outreach. It is continuous, relationship-driven care.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">U.S.-based care team</div>
+          <div class="point-copy">Human support grounded in consistency and trust</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Industry-leading ratio</div>
+          <div class="point-copy">Care manager-to-patient support built for real engagement</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Consistent outreach</div>
+          <div class="point-copy">Relationship continuity over time</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">High patient engagement</div>
+          <div class="point-copy">And satisfaction across programs</div>
+        </div>
+      </div>
+
+      <div class="closing-callout">
+        <p>
+          Patients do not feel like they are part of a program.<br>
+          They feel supported by their care team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Guided care, not templated workflows.</h2>
+
+      <div class="section-copy">
+        <p>
+          Most programs rely on static templates. CoachCare delivers guided, adaptive care.
+        </p>
+        <p>
+          Our intelligence layer supports care managers by surfacing the actions most likely to drive the best clinical outcomes, helping ensure that every interaction is purposeful, timely, and aligned with patient needs.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">Task-driven workflows</div>
+          <div class="point-copy">Aligned to disease pathways</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">High-risk prioritization</div>
+          <div class="point-copy">Of patients and interventions</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Clinical consistency</div>
+          <div class="point-copy">Support for better decision-making</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Judgment stays human</div>
+          <div class="point-copy">Care manager effectiveness without replacement</div>
+        </div>
+      </div>
+
+      <div class="closing-callout">
+        <p>
+          The right patient receives the right care at the right moment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">A continuous window into patient health.</h2>
+
+      <div class="section-copy">
+        <p>
+          Effective care starts with reliable data.
+        </p>
+        <p>
+          CoachCare provides a fully integrated device ecosystem that captures physiological data in near real time, enabling earlier detection, faster intervention, and more informed care decisions.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">FDA-cleared devices</div>
+          <div class="point-copy">Across key health metrics</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Cellular connectivity</div>
+          <div class="point-copy">With minimal patient burden</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Proprietary control</div>
+          <div class="point-copy">Of device and supply chain</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Seamless integration</div>
+          <div class="point-copy">Into care workflows</div>
+        </div>
+      </div>
+
+      <div class="closing-callout">
+        <p>
+          Issues are identified before they become events.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section section-soft">
+    <div class="section-inner">
+      <h2 class="section-title">This is what happens when care is delivered differently.</h2>
+
+      <div class="section-copy">
+        <p>
+          When monitoring, engagement, and workflows are aligned, care delivery changes.
+        </p>
+        <p>
+          Patients stay engaged. Conditions are managed earlier. Outcomes improve.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">Reduced utilization</div>
+          <div class="point-copy">Emergency events and hospital visits</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Improved management</div>
+          <div class="point-copy">Of chronic conditions</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Higher adherence</div>
+          <div class="point-copy">To treatment plans and follow-through</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Improved quality of life</div>
+          <div class="point-copy">Functional status and daily outcomes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Built for compliance. Proven in practice.</h2>
+
+      <div class="section-copy">
+        <p>
+          Delivering care at scale requires more than clinical capability. It requires rigor, structure, and accountability.
+        </p>
+        <p>
+          CoachCare is built with compliance at its core, ensuring that care delivery, documentation, and billing processes align with regulatory requirements and audit standards.
+        </p>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-card">
+          <div class="point-title">Audit-ready reporting</div>
+          <div class="point-copy">Structured, consistent, and defensible</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">CMS alignment</div>
+          <div class="point-copy">With evolving requirements and regulations</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Oversight and training</div>
+          <div class="point-copy">Dedicated support across delivery</div>
+        </div>
+
+        <div class="point-card">
+          <div class="point-title">Support in review</div>
+          <div class="point-copy">When audits or questions arise</div>
+        </div>
+      </div>
+
+      <div class="closing-callout">
+        <p>
+          This does not happen by accident.<br>
+          It is built into how we operate.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CLOSE -->
+  <section class="final-close">
+    <div class="final-close-inner">
+      <p>
+        Most programs rely on your team to make them work. We take responsibility for making them work.<br><br>
+        That is the difference.
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Extend your practice beyond the visit.</h2>
+      <a href="contact.html" class="btn-primary">Schedule a consultation</a>
+    </div>
+  </section>
+
+</body>
+</html>
